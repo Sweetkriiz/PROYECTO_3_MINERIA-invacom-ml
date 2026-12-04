@@ -1,0 +1,6 @@
+﻿,Desviación promedio por mes (₡),Desviación acumulada en un año (₡),% de la factura
+Promedio general,2088422.0559,25061064.6705,28.295
+Promedio de la tarifa,1186205.6988,14234468.3857,16.0713
+Promedio de la empresa y tarifa,511931.11,6143173.3205,6.9359
+Ridge (alpha = 0.5),775685.9314,9308231.1768,10.5094
+Random Forest,162626.7755,1951521.3061,2.2033

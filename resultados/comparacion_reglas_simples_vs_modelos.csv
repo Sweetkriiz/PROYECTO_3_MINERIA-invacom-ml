@@ -1,0 +1,6 @@
+﻿,MAE (₡/kWh),RMSE (₡/kWh),MAPE (%),% registros con error < 5 %,% registros con error < 10 %
+Promedio general,20.8842,26.9029,33.1065,8.5714,22.0408
+Promedio de la tarifa,11.8621,16.8355,16.0105,22.0408,40.4082
+Promedio de la empresa y tarifa,5.1193,6.5486,8.1955,40.4082,74.6939
+Ridge (alpha = 0.5),7.7569,10.602,11.9435,35.5102,57.551
+Random Forest,1.6263,3.2947,2.4879,86.5306,95.9184

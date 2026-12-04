@@ -1,0 +1,41 @@
+{
+  "modelo": "Random Forest",
+  "descripcion": "Pipeline (preprocesamiento + RandomForestRegressor) que estima el precio medio con CVG en ₡/kWh",
+  "target": "precio_medio_con_cvg",
+  "columnas_entrada": [
+    "empresa",
+    "tarifa",
+    "cantidad_abonados",
+    "ventas_kwh",
+    "anio",
+    "mes_sen",
+    "mes_cos"
+  ],
+  "preparacion_mes": "mes_sen = sin(2*pi*mes/12), mes_cos = cos(2*pi*mes/12), con Enero = 1 (sección 7)",
+  "hiperparametros": {
+    "max_depth": null,
+    "max_features": 1.0,
+    "min_samples_leaf": 1,
+    "n_estimators": 100
+  },
+  "metricas_test": {
+    "RMSE (₡/kWh)": 3.2947,
+    "MAE (₡/kWh)": 1.6263,
+    "R²": 0.985,
+    "MAPE (%)": 2.4879,
+    "Error máximo (₡/kWh)": 29.1764,
+    "% registros con error < 5 %": 86.5306,
+    "% registros con error < 10 %": 95.9184
+  },
+  "registros_train": 976,
+  "registros_test": 245,
+  "semilla": 42,
+  "fecha_guardado": "2026-12-04",
+  "versiones": {
+    "python": "3.13.18",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0"
+  }
+}

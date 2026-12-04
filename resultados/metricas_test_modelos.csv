@@ -1,0 +1,8 @@
+﻿,Ridge (alpha = 0.5),Random Forest
+RMSE (₡/kWh),10.602,3.2947
+MAE (₡/kWh),7.7569,1.6263
+R²,0.8446,0.985
+MAPE (%),11.9435,2.4879
+Error máximo (₡/kWh),37.7455,29.1764
+% registros con error < 5 %,35.5102,86.5306
+% registros con error < 10 %,57.551,95.9184
