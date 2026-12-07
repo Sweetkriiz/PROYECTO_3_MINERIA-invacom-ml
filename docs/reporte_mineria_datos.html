@@ -9754,7 +9754,7 @@ Registros por año y mes:
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Las variables de volumen (abonados, ventas e ingresos) tienen una <strong>asimetría positiva muy fuerte</strong>: la media queda muy por encima de la mediana porque conviven empresas pequeñas con ICE, CNFL y el TOTAL NACIONAL. Los precios medios tienen mínimos negativos o en cero y máximos de miles de ₡/kWh, que no son precios reales (un precio normal ronda entre 40 y 150 ₡/kWh). Esos casos se tratan en las secciones 4 y 5.</p>
+<p>Las variables de volumen (abonados, ventas e ingresos) tienen una <strong>asimetría positiva muy fuerte</strong>: la media queda muy por encima de la mediana porque conviven empresas pequeñas con ICE, CNFL y el TOTAL NACIONAL. Los precios medios tienen mínimos negativos o en cero y máximos de miles de ₡/kWh, que no son precios reales (un precio real ronda entre 20 y 200 ₡/kWh; ver sección 5.4). Esos casos se tratan en las secciones 4 y 5.</p>
 </div>
 </div>
 </div>
@@ -10952,7 +10952,7 @@ Ventas de esos registros (kWh): [np.float64(0.0), np.float64(1.0), np.float64(15
 <p>Son <strong>errores de registro</strong>: el valor de las ventas es un relleno, no una medición.</p>
 <p><strong>Decisión: eliminar estas filas.</strong> No se imputan porque el valor afectado es el <strong>target</strong>: imputar el precio sería inventar la respuesta que el modelo debe aprender, y el modelo terminaría evaluado contra valores fabricados. Son 13 registros, alrededor del 1 % de los datos, así que la pérdida es mínima.</p>
 <blockquote>
-<p>Relación con la sección 4 (nulos): esas filas son los 4 registros de 0 kWh y 7 de 1 kWh que la sección 4 detectó y dejó sin modificar para revisarlos aquí. Se tratan en esta sección porque el problema no es un dato faltante sino un valor registrado que vuelve imposible el target.</p>
+<p>Relación con la sección 4 (nulos): entre esas filas están los 4 registros de 0 kWh y los 7 de 1 kWh que la sección 4 detectó y dejó sin modificar para revisarlos aquí; los otros 2 tienen ventas de 1 500 kWh. Se tratan en esta sección porque el problema no es un dato faltante sino un valor registrado que vuelve imposible el target.</p>
 </blockquote>
 </div>
 </div>
@@ -11186,7 +11186,7 @@ Generacion: límites IQR [20.59, 64.40] ₡/kWh -&gt; 6 atípicos
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Distribución:</strong> todos los atípicos son de <strong>COOPESANTOS</strong> en <em>Comercios y servicios</em>, <em>Industrial</em>, <em>Preferencial</em> y <em>Media tensión a</em>. Se repiten de forma constante en los 20 meses, con valores parecidos entre sí. No es un error aislado: COOPESANTOS tiene tarifas más altas que el resto en esos segmentos.
+<p><strong>Distribución:</strong> todos los atípicos son de <strong>COOPESANTOS</strong> en <em>Comercios y servicios</em>, <em>Industrial</em>, <em>Preferencial</em> y <em>Media tensión a</em>. <em>Comercios y servicios</em> e <em>Industrial</em> aparecen en los 20 meses y <em>Preferencial</em> en 12, con valores parecidos entre sí (<em>Media tensión a</em>, en un solo mes). No es un error aislado: COOPESANTOS tiene tarifas más altas que el resto en esos segmentos.
 → <strong>Decisión: conservar.</strong> Es justamente el tipo de patrón que el modelo debe aprender (la combinación empresa–tarifa explica el precio). Recortarlos le quitaría al modelo la información de las tarifas más caras del país.</p>
 <p><strong>Generación:</strong> las ventas entre empresas tienen precios regulados y muy estables mes a mes para cada cooperativa (la mayoría entre 40 y 55 ₡/kWh). Se revisa cada atípico contra la <strong>mediana histórica de su propia empresa y tarifa</strong>.</p>
 </div>
@@ -11578,7 +11578,7 @@ Generacion: límites IQR [20.59, 64.40] ₡/kWh -&gt; 6 atípicos
 <p><strong>Decisión: conservar y transformar.</strong></p>
 <ul>
 <li>Se conservan todos los valores, porque son reales y reflejan el tamaño de cada empresa.</li>
-<li>La transformación <code>log1p</code> se aplicará en la sección 7 dentro del <code>Pipeline</code> del modelo lineal. Random Forest no la necesita: divide por umbrales y no le afecta la escala.</li>
+<li>La transformación <code>log1p</code> se aplica en la sección 7 dentro del <code>Pipeline</code> de cada modelo. El modelo lineal la necesita; a Random Forest no le afecta, porque divide por umbrales, pero se mantiene para que ambos modelos usen las mismas columnas (sección 7.3).</li>
 <li>La lista queda en la constante <code>VARIABLES_LOG</code> para la sección 7.</li>
 </ul>
 <p>Los <strong>ingresos</strong> (<code>ingreso_sin_cvg_colones</code>, <code>ingreso_con_cvg_colones</code>) y <code>precio_medio_sin_cvg</code> no se tratan: no entran al modelo por fuga de información (sección 3.6). Sus valores negativos ya salieron con los precios imposibles.</p>
@@ -11835,7 +11835,7 @@ Rango del target: 21.37 a 181.97 ₡/kWh
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="6.1-Base-del-an%C3%A1lisis">6.1 Base del análisis<a class="anchor-link" href="#6.1-Base-del-an%C3%A1lisis">¶</a></h3><p>El análisis se hace sobre los registros válidos: sin la fila agregada <code>TOTAL NACIONAL</code> y con precios plausibles (entre 0 y 300 ₡/kWh). Las secciones 4 y 5 ya trataron esos casos, así que el filtro no quita ningún registro; se deja como control para que los precios imposibles (de hasta cien millones de ₡/kWh) nunca distorsionen las correlaciones. El filtro trabaja sobre una copia y <strong>no modifica <code>df</code></strong>.</p>
+<h3 id="6.1-Base-del-an%C3%A1lisis">6.1 Base del análisis<a class="anchor-link" href="#6.1-Base-del-an%C3%A1lisis">¶</a></h3><p>El análisis se hace sobre los registros válidos: sin la fila agregada <code>TOTAL NACIONAL</code> y con precios dentro del rango posible de la sección 5.4 (<code>PRECIO_MINIMO</code> a <code>PRECIO_MAXIMO</code>, 10 a 300 ₡/kWh). Las secciones 4 y 5 ya trataron esos casos, así que el filtro no quita ningún registro; se deja como control para que los precios imposibles (de hasta cien millones de ₡/kWh) nunca distorsionen las correlaciones. El filtro trabaja sobre una copia y <strong>no modifica <code>df</code></strong>.</p>
 </div>
 </div>
 </div>
@@ -11853,7 +11853,7 @@ Rango del target: 21.37 a 181.97 ₡/kWh
 
 <span class="n">base_corr</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span>
     <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"empresa"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">!=</span> <span class="s2">"TOTAL NACIONAL"</span><span class="p">)</span>
-    <span class="o">&amp;</span> <span class="n">df</span><span class="p">[</span><span class="n">TARGET</span><span class="p">]</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="n">inclusive</span><span class="o">=</span><span class="s2">"neither"</span><span class="p">)</span>
+    <span class="o">&amp;</span> <span class="n">df</span><span class="p">[</span><span class="n">TARGET</span><span class="p">]</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="n">PRECIO_MINIMO</span><span class="p">,</span> <span class="n">PRECIO_MAXIMO</span><span class="p">)</span>
 <span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 
 <span class="c1"># Versiones numéricas de las variables de calendario, solo para medir su relación</span>
@@ -12673,7 +12673,7 @@ Eliminadas por fuga de información: ['ingreso_sin_cvg_colones', 'ingreso_con_cv
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="7.-Ingenier%C3%ADa-de-variables:-codificaci%C3%B3n-y-escalado-(DWI-110)">7. Ingeniería de variables: codificación y escalado (DWI-110)<a class="anchor-link" href="#7.-Ingenier%C3%ADa-de-variables:-codificaci%C3%B3n-y-escalado-(DWI-110)">¶</a></h2><p>Los algoritmos de scikit-learn solo reciben números, así que cada predictora se transforma según su tipo. La regla que se sigue para <strong>no tener fuga de información</strong> es que toda transformación que aprende algo de los datos (las categorías del One-Hot, la media y la desviación del escalado) se <strong>define aquí, pero se ajusta solo con el conjunto de entrenamiento</strong>, dentro de un <code>Pipeline</code> (sección 8 en adelante). Las transformaciones fila por fila, que no aprenden nada del conjunto, sí se aplican desde ya.</p>
+<h2 id="7.-Ingenier%C3%ADa-de-variables:-codificaci%C3%B3n-y-escalado-(DWI-110)">7. Ingeniería de variables: codificación y escalado (DWI-110)<a class="anchor-link" href="#7.-Ingenier%C3%ADa-de-variables:-codificaci%C3%B3n-y-escalado-(DWI-110)">¶</a></h2><p>Los algoritmos de scikit-learn solo reciben números, así que cada predictora se transforma según su tipo. La regla que se sigue para <strong>no tener fuga de información</strong> es que toda transformación que aprende algo de los datos (las categorías del One-Hot, la media y la desviación del escalado) se <strong>define aquí, pero se ajusta solo con el conjunto de entrenamiento</strong>, dentro de un <code>Pipeline</code> (secciones 8 a 11). Las transformaciones fila por fila, que no aprenden nada del conjunto, sí se aplican desde ya.</p>
 </div>
 </div>
 </div>
@@ -15090,7 +15090,7 @@ Columnas del modelo: 27
 <li><strong>La empresa agrega un recargo o descuento propio:</strong> COOPESANTOS (+20.1), ICE (+17.6) y CNFL (+10.0) cobran más que el promedio para una misma tarifa; COOPEALFARORUIZ (−25.0) y ESPH (−7.0), menos.</li>
 <li><strong>A más volumen vendido, menor precio:</strong> <code>ventas_kwh</code> (en escala logarítmica) tiene −17.0 ₡/kWh por desviación estándar. Las tarifas que venden grandes bloques de energía tienen precios por kWh más bajos.</li>
 <li><strong>El calendario casi no influye:</strong> <code>anio</code> −3.2 (2026 apenas más barato que 2025) y el mes cerca de 0 (<code>mes_sen</code> −0.07, <code>mes_cos</code> +0.34). No hay estacionalidad marcada en el precio.</li>
-<li><strong>Cuidado al leer coeficientes de variables relacionadas.</strong> <em>Residencial modalidad prepago</em> aparece con −42.3, pero su precio real (75.5 ₡/kWh) es parecido al residencial normal. Lo que pasa es que esa tarifa vende muy poca energía (mediana de 467 kWh al mes), y como el modelo baja el precio cuando sube el volumen, le asigna un precio alto por el volumen bajo; el coeficiente de la tarifa <strong>compensa</strong> ese efecto. Por eso los coeficientes se interpretan en conjunto, no uno por uno.</li>
+<li><strong>Cuidado al leer coeficientes de variables relacionadas.</strong> <em>Residencial modalidad prepago</em> aparece con −42.3, pero su precio real (75.3 ₡/kWh) es parecido al residencial normal. Lo que pasa es que esa tarifa vende muy poca energía (mediana de 474 kWh al mes), y como el modelo baja el precio cuando sube el volumen, le asigna un precio alto por el volumen bajo; el coeficiente de la tarifa <strong>compensa</strong> ese efecto. Por eso los coeficientes se interpretan en conjunto, no uno por uno.</li>
 <li><strong>La regularización se ve en acción:</strong> <code>empresa_Usuarios Directos</code> y <code>tarifa_Usuarios Directos</code> son columnas idénticas, y Ridge les asigna exactamente el mismo coeficiente (−8.75 cada una), repartiendo el efecto en lugar de volverse inestable. Es lo que se anticipó en la 9.1.</li>
 </ul>
 </div>
@@ -15290,7 +15290,7 @@ Columnas del modelo: 27
 </tr>
 </tbody>
 </table>
-<p><strong>Sugerencia para DWI-113:</strong> buscar <code>alpha</code> en escala logarítmica (por ejemplo <code>np.logspace(-3, 3, 25)</code>) con <code>GridSearchCV(crear_modelo_lineal(Ridge()), {"modelo__alpha": ...}, cv=CV_KFOLD, scoring="neg_root_mean_squared_error")</code>, y revisar también Lasso con valores de <code>alpha</code> pequeños. La búsqueda se hace <strong>solo sobre Train</strong>.</p>
+<p>En la sección 11.1 (DWI-113) se ajusta el <code>alpha</code> de Ridge con <code>GridSearchCV</code>, la misma <code>CV_KFOLD</code> y <strong>solo sobre Train</strong>. Lasso no se ajusta: con <code>alpha = 1</code> quedó claramente por debajo (9.3), y Ridge reparte mejor el efecto entre las columnas One-Hot correlacionadas.</p>
 </div>
 </div>
 </div>
@@ -15768,45 +15768,45 @@ hiperparámetros y la evaluación final.</p>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
 <style type="text/css">
 </style>
-<table id="T_cf9bc">
+<table id="T_ee25b">
 <caption>Comparación de los modelos de regresión</caption>
 <thead>
 <tr>
 <th class="blank level0"> </th>
-<th class="col_heading level0 col0" id="T_cf9bc_level0_col0">Ridge</th>
-<th class="col_heading level0 col1" id="T_cf9bc_level0_col1">Random Forest</th>
+<th class="col_heading level0 col0" id="T_ee25b_level0_col0">Ridge</th>
+<th class="col_heading level0 col1" id="T_ee25b_level0_col1">Random Forest</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<th class="row_heading level0 row0" id="T_cf9bc_level0_row0">RMSE de validación (₡/kWh)</th>
-<td class="data row0 col0" id="T_cf9bc_row0_col0">10.936</td>
-<td class="data row0 col1" id="T_cf9bc_row0_col1">4.007</td>
+<th class="row_heading level0 row0" id="T_ee25b_level0_row0">RMSE de validación (₡/kWh)</th>
+<td class="data row0 col0" id="T_ee25b_row0_col0">10.936</td>
+<td class="data row0 col1" id="T_ee25b_row0_col1">4.007</td>
 </tr>
 <tr>
-<th class="row_heading level0 row1" id="T_cf9bc_level0_row1">MAE de validación (₡/kWh)</th>
-<td class="data row1 col0" id="T_cf9bc_row1_col0">7.997</td>
-<td class="data row1 col1" id="T_cf9bc_row1_col1">2.070</td>
+<th class="row_heading level0 row1" id="T_ee25b_level0_row1">MAE de validación (₡/kWh)</th>
+<td class="data row1 col0" id="T_ee25b_row1_col0">7.997</td>
+<td class="data row1 col1" id="T_ee25b_row1_col1">2.070</td>
 </tr>
 <tr>
-<th class="row_heading level0 row2" id="T_cf9bc_level0_row2">Coeficiente R²</th>
-<td class="data row2 col0" id="T_cf9bc_row2_col0">0.829</td>
-<td class="data row2 col1" id="T_cf9bc_row2_col1">0.977</td>
+<th class="row_heading level0 row2" id="T_ee25b_level0_row2">Coeficiente R²</th>
+<td class="data row2 col0" id="T_ee25b_row2_col0">0.829</td>
+<td class="data row2 col1" id="T_ee25b_row2_col1">0.977</td>
 </tr>
 <tr>
-<th class="row_heading level0 row3" id="T_cf9bc_level0_row3">Desviación del RMSE</th>
-<td class="data row3 col0" id="T_cf9bc_row3_col0">0.606</td>
-<td class="data row3 col1" id="T_cf9bc_row3_col1">0.573</td>
+<th class="row_heading level0 row3" id="T_ee25b_level0_row3">Desviación del RMSE</th>
+<td class="data row3 col0" id="T_ee25b_row3_col0">0.606</td>
+<td class="data row3 col1" id="T_ee25b_row3_col1">0.573</td>
 </tr>
 <tr>
-<th class="row_heading level0 row4" id="T_cf9bc_level0_row4">Desviación del R²</th>
-<td class="data row4 col0" id="T_cf9bc_row4_col0">0.042</td>
-<td class="data row4 col1" id="T_cf9bc_row4_col1">0.006</td>
+<th class="row_heading level0 row4" id="T_ee25b_level0_row4">Desviación del R²</th>
+<td class="data row4 col0" id="T_ee25b_row4_col0">0.042</td>
+<td class="data row4 col1" id="T_ee25b_row4_col1">0.006</td>
 </tr>
 <tr>
-<th class="row_heading level0 row5" id="T_cf9bc_level0_row5">RMSE de entrenamiento</th>
-<td class="data row5 col0" id="T_cf9bc_row5_col0">10.582</td>
-<td class="data row5 col1" id="T_cf9bc_row5_col1">1.634</td>
+<th class="row_heading level0 row5" id="T_ee25b_level0_row5">RMSE de entrenamiento</th>
+<td class="data row5 col0" id="T_ee25b_row5_col0">10.582</td>
+<td class="data row5 col1" id="T_ee25b_row5_col1">1.634</td>
 </tr>
 </tbody>
 </table>
@@ -16118,101 +16118,101 @@ Mejor RMSE: 10.916 ₡/kWh
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
 <style type="text/css">
-#T_8ab33_row0_col2 {
+#T_db95f_row0_col2 {
   background-color: lightgreen;
 }
 </style>
-<table id="T_8ab33">
+<table id="T_db95f">
 <thead>
 <tr>
 <th class="blank level0"> </th>
-<th class="col_heading level0 col0" id="T_8ab33_level0_col0">Alpha</th>
-<th class="col_heading level0 col1" id="T_8ab33_level0_col1">RMSE entrenamiento</th>
-<th class="col_heading level0 col2" id="T_8ab33_level0_col2">RMSE validación</th>
-<th class="col_heading level0 col3" id="T_8ab33_level0_col3">Desviación del RMSE</th>
-<th class="col_heading level0 col4" id="T_8ab33_level0_col4">Posición</th>
+<th class="col_heading level0 col0" id="T_db95f_level0_col0">Alpha</th>
+<th class="col_heading level0 col1" id="T_db95f_level0_col1">RMSE entrenamiento</th>
+<th class="col_heading level0 col2" id="T_db95f_level0_col2">RMSE validación</th>
+<th class="col_heading level0 col3" id="T_db95f_level0_col3">Desviación del RMSE</th>
+<th class="col_heading level0 col4" id="T_db95f_level0_col4">Posición</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<th class="row_heading level0 row0" id="T_8ab33_level0_row0">0</th>
-<td class="data row0 col0" id="T_8ab33_row0_col0">0.5</td>
-<td class="data row0 col1" id="T_8ab33_row0_col1">10.530</td>
-<td class="data row0 col2" id="T_8ab33_row0_col2">10.916</td>
-<td class="data row0 col3" id="T_8ab33_row0_col3">0.672</td>
-<td class="data row0 col4" id="T_8ab33_row0_col4">1</td>
+<th class="row_heading level0 row0" id="T_db95f_level0_row0">0</th>
+<td class="data row0 col0" id="T_db95f_row0_col0">0.5</td>
+<td class="data row0 col1" id="T_db95f_row0_col1">10.530</td>
+<td class="data row0 col2" id="T_db95f_row0_col2">10.916</td>
+<td class="data row0 col3" id="T_db95f_row0_col3">0.672</td>
+<td class="data row0 col4" id="T_db95f_row0_col4">1</td>
 </tr>
 <tr>
-<th class="row_heading level0 row1" id="T_8ab33_level0_row1">1</th>
-<td class="data row1 col0" id="T_8ab33_row1_col0">0.1</td>
-<td class="data row1 col1" id="T_8ab33_row1_col1">10.506</td>
-<td class="data row1 col2" id="T_8ab33_row1_col2">10.936</td>
-<td class="data row1 col3" id="T_8ab33_row1_col3">0.764</td>
-<td class="data row1 col4" id="T_8ab33_row1_col4">2</td>
+<th class="row_heading level0 row1" id="T_db95f_level0_row1">1</th>
+<td class="data row1 col0" id="T_db95f_row1_col0">0.1</td>
+<td class="data row1 col1" id="T_db95f_row1_col1">10.506</td>
+<td class="data row1 col2" id="T_db95f_row1_col2">10.936</td>
+<td class="data row1 col3" id="T_db95f_row1_col3">0.764</td>
+<td class="data row1 col4" id="T_db95f_row1_col4">2</td>
 </tr>
 <tr>
-<th class="row_heading level0 row2" id="T_8ab33_level0_row2">2</th>
-<td class="data row2 col0" id="T_8ab33_row2_col0">1</td>
-<td class="data row2 col1" id="T_8ab33_row2_col1">10.582</td>
-<td class="data row2 col2" id="T_8ab33_row2_col2">10.936</td>
-<td class="data row2 col3" id="T_8ab33_row2_col3">0.606</td>
-<td class="data row2 col4" id="T_8ab33_row2_col4">3</td>
+<th class="row_heading level0 row2" id="T_db95f_level0_row2">2</th>
+<td class="data row2 col0" id="T_db95f_row2_col0">1</td>
+<td class="data row2 col1" id="T_db95f_row2_col1">10.582</td>
+<td class="data row2 col2" id="T_db95f_row2_col2">10.936</td>
+<td class="data row2 col3" id="T_db95f_row2_col3">0.606</td>
+<td class="data row2 col4" id="T_db95f_row2_col4">3</td>
 </tr>
 <tr>
-<th class="row_heading level0 row3" id="T_8ab33_level0_row3">3</th>
-<td class="data row3 col0" id="T_8ab33_row3_col0">0.01</td>
-<td class="data row3 col1" id="T_8ab33_row3_col1">10.504</td>
-<td class="data row3 col2" id="T_8ab33_row3_col2">10.948</td>
-<td class="data row3 col3" id="T_8ab33_row3_col3">0.793</td>
-<td class="data row3 col4" id="T_8ab33_row3_col4">4</td>
+<th class="row_heading level0 row3" id="T_db95f_level0_row3">3</th>
+<td class="data row3 col0" id="T_db95f_row3_col0">0.01</td>
+<td class="data row3 col1" id="T_db95f_row3_col1">10.504</td>
+<td class="data row3 col2" id="T_db95f_row3_col2">10.948</td>
+<td class="data row3 col3" id="T_db95f_row3_col3">0.793</td>
+<td class="data row3 col4" id="T_db95f_row3_col4">4</td>
 </tr>
 <tr>
-<th class="row_heading level0 row4" id="T_8ab33_level0_row4">4</th>
-<td class="data row4 col0" id="T_8ab33_row4_col0">0.001</td>
-<td class="data row4 col1" id="T_8ab33_row4_col1">10.504</td>
-<td class="data row4 col2" id="T_8ab33_row4_col2">10.950</td>
-<td class="data row4 col3" id="T_8ab33_row4_col3">0.796</td>
-<td class="data row4 col4" id="T_8ab33_row4_col4">5</td>
+<th class="row_heading level0 row4" id="T_db95f_level0_row4">4</th>
+<td class="data row4 col0" id="T_db95f_row4_col0">0.001</td>
+<td class="data row4 col1" id="T_db95f_row4_col1">10.504</td>
+<td class="data row4 col2" id="T_db95f_row4_col2">10.950</td>
+<td class="data row4 col3" id="T_db95f_row4_col3">0.796</td>
+<td class="data row4 col4" id="T_db95f_row4_col4">5</td>
 </tr>
 <tr>
-<th class="row_heading level0 row5" id="T_8ab33_level0_row5">5</th>
-<td class="data row5 col0" id="T_8ab33_row5_col0">2</td>
-<td class="data row5 col1" id="T_8ab33_row5_col1">10.701</td>
-<td class="data row5 col2" id="T_8ab33_row5_col2">11.025</td>
-<td class="data row5 col3" id="T_8ab33_row5_col3">0.539</td>
-<td class="data row5 col4" id="T_8ab33_row5_col4">6</td>
+<th class="row_heading level0 row5" id="T_db95f_level0_row5">5</th>
+<td class="data row5 col0" id="T_db95f_row5_col0">2</td>
+<td class="data row5 col1" id="T_db95f_row5_col1">10.701</td>
+<td class="data row5 col2" id="T_db95f_row5_col2">11.025</td>
+<td class="data row5 col3" id="T_db95f_row5_col3">0.539</td>
+<td class="data row5 col4" id="T_db95f_row5_col4">6</td>
 </tr>
 <tr>
-<th class="row_heading level0 row6" id="T_8ab33_level0_row6">6</th>
-<td class="data row6 col0" id="T_8ab33_row6_col0">5</td>
-<td class="data row6 col1" id="T_8ab33_row6_col1">10.994</td>
-<td class="data row6 col2" id="T_8ab33_row6_col2">11.297</td>
-<td class="data row6 col3" id="T_8ab33_row6_col3">0.472</td>
-<td class="data row6 col4" id="T_8ab33_row6_col4">7</td>
+<th class="row_heading level0 row6" id="T_db95f_level0_row6">6</th>
+<td class="data row6 col0" id="T_db95f_row6_col0">5</td>
+<td class="data row6 col1" id="T_db95f_row6_col1">10.994</td>
+<td class="data row6 col2" id="T_db95f_row6_col2">11.297</td>
+<td class="data row6 col3" id="T_db95f_row6_col3">0.472</td>
+<td class="data row6 col4" id="T_db95f_row6_col4">7</td>
 </tr>
 <tr>
-<th class="row_heading level0 row7" id="T_8ab33_level0_row7">7</th>
-<td class="data row7 col0" id="T_8ab33_row7_col0">10</td>
-<td class="data row7 col1" id="T_8ab33_row7_col1">11.323</td>
-<td class="data row7 col2" id="T_8ab33_row7_col2">11.623</td>
-<td class="data row7 col3" id="T_8ab33_row7_col3">0.463</td>
-<td class="data row7 col4" id="T_8ab33_row7_col4">8</td>
+<th class="row_heading level0 row7" id="T_db95f_level0_row7">7</th>
+<td class="data row7 col0" id="T_db95f_row7_col0">10</td>
+<td class="data row7 col1" id="T_db95f_row7_col1">11.323</td>
+<td class="data row7 col2" id="T_db95f_row7_col2">11.623</td>
+<td class="data row7 col3" id="T_db95f_row7_col3">0.463</td>
+<td class="data row7 col4" id="T_db95f_row7_col4">8</td>
 </tr>
 <tr>
-<th class="row_heading level0 row8" id="T_8ab33_level0_row8">8</th>
-<td class="data row8 col0" id="T_8ab33_row8_col0">50</td>
-<td class="data row8 col1" id="T_8ab33_row8_col1">13.057</td>
-<td class="data row8 col2" id="T_8ab33_row8_col2">13.322</td>
-<td class="data row8 col3" id="T_8ab33_row8_col3">0.900</td>
-<td class="data row8 col4" id="T_8ab33_row8_col4">9</td>
+<th class="row_heading level0 row8" id="T_db95f_level0_row8">8</th>
+<td class="data row8 col0" id="T_db95f_row8_col0">50</td>
+<td class="data row8 col1" id="T_db95f_row8_col1">13.057</td>
+<td class="data row8 col2" id="T_db95f_row8_col2">13.322</td>
+<td class="data row8 col3" id="T_db95f_row8_col3">0.900</td>
+<td class="data row8 col4" id="T_db95f_row8_col4">9</td>
 </tr>
 <tr>
-<th class="row_heading level0 row9" id="T_8ab33_level0_row9">9</th>
-<td class="data row9 col0" id="T_8ab33_row9_col0">100</td>
-<td class="data row9 col1" id="T_8ab33_row9_col1">14.631</td>
-<td class="data row9 col2" id="T_8ab33_row9_col2">14.848</td>
-<td class="data row9 col3" id="T_8ab33_row9_col3">1.211</td>
-<td class="data row9 col4" id="T_8ab33_row9_col4">10</td>
+<th class="row_heading level0 row9" id="T_db95f_level0_row9">9</th>
+<td class="data row9 col0" id="T_db95f_row9_col0">100</td>
+<td class="data row9 col1" id="T_db95f_row9_col1">14.631</td>
+<td class="data row9 col2" id="T_db95f_row9_col2">14.848</td>
+<td class="data row9 col3" id="T_db95f_row9_col3">1.211</td>
+<td class="data row9 col4" id="T_db95f_row9_col4">10</td>
 </tr>
 </tbody>
 </table>
@@ -16450,7 +16450,7 @@ con el conjunto Test.</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="11.2-Ajuste-de-hiperpar%C3%A1metros-del-modelo-2:-Random-Forest-(DWI-115)">11.2 Ajuste de hiperparámetros del modelo 2: Random Forest (DWI-115)<a class="anchor-link" href="#11.2-Ajuste-de-hiperpar%C3%A1metros-del-modelo-2:-Random-Forest-(DWI-115)">¶</a></h3><p>En la sección 10 el Random Forest base (100 árboles, demás parámetros por defecto) obtuvo un RMSE de validación de 4.01 ₡/kWh, pero un RMSE de entrenamiento de 1.63. Esa diferencia sugiere que los árboles se ajustan mucho a los datos de entrenamiento. El objetivo del ajuste es probar configuraciones que <strong>limiten esa complejidad</strong> y ver si así baja el error de validación.</p>
+<h3 id="11.2-Ajuste-de-hiperpar%C3%A1metros-del-modelo-2:-Random-Forest-(DWI-115)">11.2 Ajuste de hiperparámetros del modelo 2: Random Forest (DWI-115)<a class="anchor-link" href="#11.2-Ajuste-de-hiperpar%C3%A1metros-del-modelo-2:-Random-Forest-(DWI-115)">¶</a></h3><p>En la sección 10 el Random Forest base (100 árboles, demás parámetros por defecto) obtuvo un RMSE de validación de 4.01 ₡/kWh, pero un RMSE de entrenamiento de 1.63 (promedio de las partes de entrenamiento de los 5 pliegues; entrenado con todo Train es 1.54, el valor de la sección 13.1). Esa diferencia sugiere que los árboles se ajustan mucho a los datos de entrenamiento. El objetivo del ajuste es probar configuraciones que <strong>limiten esa complejidad</strong> y ver si así baja el error de validación.</p>
 <p><strong>Hiperparámetros que se ajustan:</strong></p>
 <table>
 <thead>
@@ -17860,7 +17860,7 @@ Mejor RMSE de validación: 4.007 ₡/kWh
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="13.4-Guardar-el-modelo-seleccionado-(DWI-125)">13.4 Guardar el modelo seleccionado (DWI-125)<a class="anchor-link" href="#13.4-Guardar-el-modelo-seleccionado-(DWI-125)">¶</a></h3><p>El modelo final se guarda en la carpeta <code>modelos/</code> para poder usarlo <strong>sin volver a correr el notebook ni reentrenar</strong>. Se guarda el <strong>Pipeline completo</strong>, no solo el <code>RandomForestRegressor</code>: incluye el preprocesamiento (One-Hot, <code>log1p</code> y mes cíclico), así que recibe las mismas columnas que <code>X</code> y devuelve directamente el precio estimado: <code>empresa</code>, <code>tarifa</code>, <code>cantidad_abonados</code>, <code>ventas_kwh</code>, <code>anio</code>, <code>mes_sen</code> y <code>mes_cos</code>. El mes es el único dato que hay que preparar antes, igual que en la sección 7: <code>mes_sen = sen(2π·mes/12)</code> y <code>mes_cos = cos(2π·mes/12)</code>, con Enero = 1.</p>
+<h3 id="13.4-Guardar-el-modelo-seleccionado-(DWI-125)">13.4 Guardar el modelo seleccionado (DWI-125)<a class="anchor-link" href="#13.4-Guardar-el-modelo-seleccionado-(DWI-125)">¶</a></h3><p>El modelo final se guarda en la carpeta <code>modelos/</code> para poder usarlo <strong>sin volver a correr el notebook ni reentrenar</strong>. Se guarda el <strong>Pipeline completo</strong>, no solo el <code>RandomForestRegressor</code>: incluye el preprocesamiento (One-Hot y <code>log1p</code>), así que recibe las mismas columnas que <code>X</code> y devuelve directamente el precio estimado: <code>empresa</code>, <code>tarifa</code>, <code>cantidad_abonados</code>, <code>ventas_kwh</code>, <code>anio</code>, <code>mes_sen</code> y <code>mes_cos</code>. El mes es el único dato que hay que preparar antes, igual que en la sección 7: <code>mes_sen = sen(2π·mes/12)</code> y <code>mes_cos = cos(2π·mes/12)</code>, con Enero = 1.</p>
 <table>
 <thead>
 <tr>
