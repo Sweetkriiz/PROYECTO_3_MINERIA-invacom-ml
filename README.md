@@ -6,6 +6,8 @@
 
 **Caso de estudio:** Grupo Innova S.A.
 
+**Estudiantes:** Kristel Ramírez, Marco López, Juan Daniel Ulate, Krisley Castro
+
 ## Descripción
 
 El proyecto tiene como finalidad aplicar técnicas de minería de datos y algoritmos de Machine Learning para identificar patrones, anticipar escenarios y apoyar la toma de decisiones estratégicas de Grupo Innova S.A.
